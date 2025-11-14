@@ -1,0 +1,148 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BrainWave | Advanced Quiz App</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+    <div class="app-container">
+        <div id="start-screen" class="screen active">
+            <h1>I need job </h1>
+            <p>Test your knowledge within the time limit.</p>
+            
+            <div class="controls">
+                <label>Select Category:</label>
+                <select id="category-select">
+                    <option value="tech">Technology</option>
+                    <option value="science">Science</option>
+                    <option value="history">History</option>
+                </select>
+                
+                <label>Difficulty:</label>
+                <select id="difficulty-select">
+                    <option value="easy">Easy</option>
+                    <option value="medium">Medium</option>
+                    <option value="hard">Hard</option>
+                </select>
+            </div>
+
+            <button id="start-btn" class="btn primary">Start Quiz</button>
+        </div>
+
+        <div id="quiz-screen" class="screen hidden">
+            <div class="quiz-header">
+                <div class="timer-box">
+                    <span class="icon">⏳</span>
+                    <span id="time-left">15</span>s
+                </div>
+                <div class="progress-box">
+                    Question <span id="current-q">1</span> / <span id="total-q">5</span>
+                </div>
+            </div>
+
+            <div class="question-container">
+                <h2 id="question-text">Question goes here?</h2>
+            </div>
+
+            <div class="options-container" id="options-container">
+                </div>
+
+            <div class="quiz-footer">
+                <button id="next-btn" class="btn secondary" disabled>Next Question</button>
+            </div>
+        </div>
+
+        <div id="result-screen" class="screen hidden">
+            <div class="dashboard-header">
+                <h2>🎉 Quiz Completed!</h2>
+                <div class="category-badge" id="result-category">Category: Tech</div>
+            </div>
+
+            <div class="score-card">
+                <div class="score-circle">
+                    <span id="final-score">0</span>%
+                    <div class="score-label">Score</div>
+                </div>
+                <div class="performance-message" id="performance-msg">Great job!</div>
+            </div>
+
+            <div class="stats-overview">
+                <div class="stat-card">
+                    <div class="stat-icon">📊</div>
+                    <div class="stat-value" id="total-questions">0</div>
+                    <div class="stat-label">Total Questions</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">✅</div>
+                    <div class="stat-value" id="total-correct">0</div>
+                    <div class="stat-label">Correct</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">❌</div>
+                    <div class="stat-value" id="total-wrong">0</div>
+                    <div class="stat-label">Wrong</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">⏱️</div>
+                    <div class="stat-value" id="avg-time">0s</div>
+                    <div class="stat-label">Avg Time</div>
+                </div>
+            </div>
+
+            <div class="detailed-stats">
+                <h3>📈 Detailed Statistics</h3>
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <span>Accuracy</span>
+                        <span id="accuracy">0%</span>
+                    </div>
+                    <div class="stat-item">
+                        <span>Total Time</span>
+                        <span id="total-time">0s</span>
+                    </div>
+                    <div class="stat-item">
+                        <span>Fastest Answer</span>
+                        <span id="fastest-time">0s</span>
+                    </div>
+                    <div class="stat-item">
+                        <span>Slowest Answer</span>
+                        <span id="slowest-time">0s</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="charts-section">
+                <div class="chart-container">
+                    <h4>Performance Breakdown</h4>
+                    <canvas id="resultChart"></canvas>
+                </div>
+                <div class="chart-container">
+                    <h4>Time Distribution</h4>
+                    <canvas id="timeChart"></canvas>
+                </div>
+            </div>
+
+            <div class="question-review">
+                <h3>🔍 Question Review</h3>
+                <button id="toggle-review" class="btn secondary">Show Review</button>
+                <div id="review-container" class="review-container hidden">
+                    <div id="review-list"></div>
+                </div>
+            </div>
+
+            <div class="action-buttons">
+                <button id="share-btn" class="btn share">📤 Share Results</button>
+                <button onclick="location.reload()" class="btn primary">🔄 Take Another Quiz</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="questions.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

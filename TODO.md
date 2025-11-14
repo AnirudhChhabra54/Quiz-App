@@ -1,0 +1,3 @@
+- [x] Enhance result page HTML with advanced dashboard elements
+- [x] Update CSS for pretty advanced styling
+- [x] Update JS for additional stats and features
